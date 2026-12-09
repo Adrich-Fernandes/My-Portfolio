@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import ProjectAdmin from "./components/Admin";
 import PortfolioHome from "./components/PortfolioHome";
-import { initialProjects } from "./data/projects";
+import { loadProjects } from "./data/projects";
+import { fetchProjects, submitContactMessage } from "./lib/api";
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -14,26 +15,22 @@ export default function App() {
     message: ""
   });
   const [status, setStatus] = useState("idle");
-  const [projects, setProjects] = useState([]);
+  const [projects, setProjects] = useState(loadProjects);
 
   useEffect(() => {
-    const savedProjects = localStorage.getItem("portfolio_projects");
-    if (savedProjects) {
-      const parsed = JSON.parse(savedProjects);
-      // Filter out any stale 'Product List' entry if it exists in localStorage
-      const filtered = parsed.filter(p => p.title !== "Product List");
-      
-      // Merge: Keep initialProjects as base, add unique projects from localStorage
-      const merged = [...initialProjects];
-      filtered.forEach(p => {
-        if (!merged.find(ip => ip.title === p.title)) {
-          merged.push(p);
+    let active = true;
+    fetchProjects()
+      .then((apiProjects) => {
+        if (active && Array.isArray(apiProjects) && apiProjects.length > 0) {
+          setProjects(apiProjects);
         }
+      })
+      .catch(() => {
+        // Fallback to localStorage / initialProjects when backend or MongoDB is offline
       });
-      setProjects(merged);
-    } else {
-      setProjects(initialProjects);
-    }
+    return () => {
+      active = false;
+    };
   }, []);
 
   const toggleDarkMode = () => setDarkMode(!darkMode);
@@ -43,18 +40,12 @@ export default function App() {
   };
 
   const contactEmail = "adrichancyfernandes@gmail.com";
-  const accessKey = "f7974ff8-06d0-472a-9ab1-5e3158f00fee";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("submitting");
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: accessKey, ...formData }),
-      });
-      const result = await response.json();
+      const result = await submitContactMessage(formData);
       if (result.success) {
         setStatus("success");
         setFormData({ name: "", email: "", message: "" });
@@ -77,43 +68,44 @@ export default function App() {
   };
 
   const glassCard = darkMode
-    ? "bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-[0_8px_32px_rgba(148,213,255,0.08)]"
-    : "bg-black/5 backdrop-blur-md border border-black/10 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.05)]";
+    ? "bg-[#131b17] border border-[#24312a] rounded-2xl"
+    : "bg-white border border-[#dde0d5] rounded-2xl shadow-[0_1px_3px_rgba(11,17,14,0.04)]";
 
-  const glassCardHover =
-    `${glassCard} transition duration-500 hover:scale-105 ${
-      darkMode 
-        ? "hover:bg-white/10 hover:border-[#7dd3fc]/40 hover:shadow-[0_0_40px_rgba(125,211,252,0.2)]" 
-        : "hover:bg-black/10 hover:border-[#0284c7]/40 hover:shadow-[0_0_40px_rgba(2,132,199,0.1)]"
-    }`;
+  const glassCardHover = `${glassCard} transition-all duration-300 ${
+    darkMode
+      ? "hover:border-[#c8f169]/40 hover:bg-[#19231e]"
+      : "hover:border-[#1c3a2b]/35 hover:shadow-[0_12px_32px_rgba(11,17,14,0.06)]"
+  }`;
 
-  // Animation Variants
+  // Framer / Openbrief Editorial Animation Variants
+  const easeCurve = [0.22, 1, 0.36, 1];
+
   const fadeInUp = {
-    initial: { opacity: 0, y: 40 },
-    animate: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0, transition: { duration: 0.65, ease: easeCurve } }
   };
 
   const fadeInLeft = {
-    initial: { opacity: 0, x: -50 },
-    animate: { opacity: 1, x: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }
+    initial: { opacity: 0, x: -24 },
+    animate: { opacity: 1, x: 0, transition: { duration: 0.65, ease: easeCurve } }
   };
 
   const fadeInRight = {
-    initial: { opacity: 0, x: 50 },
-    animate: { opacity: 1, x: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }
+    initial: { opacity: 0, x: 24 },
+    animate: { opacity: 1, x: 0, transition: { duration: 0.65, ease: easeCurve } }
   };
 
   const scaleIn = {
-    initial: { opacity: 0, scale: 0.85 },
-    animate: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 200, damping: 20 } }
+    initial: { opacity: 0, scale: 0.94 },
+    animate: { opacity: 1, scale: 1, transition: { duration: 0.55, ease: easeCurve } }
   };
 
   const staggerContainer = {
     initial: {},
     animate: {
       transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1
+        staggerChildren: 0.08,
+        delayChildren: 0.05
       }
     }
   };
@@ -122,45 +114,60 @@ export default function App() {
     initial: {},
     animate: {
       transition: {
-        staggerChildren: 0.07,
-        delayChildren: 0.05
+        staggerChildren: 0.05,
+        delayChildren: 0.03
       }
     }
   };
 
   const skillCategories = [
     {
-      title: "Backend Development",
+      title: "Backend & APIs",
       icon: "Server",
-      skills: ["Node.js", "Express.js", "RESTful APIs", "Python", "JWT Auth", "Middleware"]
+      skills: ["Node.js", "Express.js", "RESTful APIs", "JWT Auth", "Clerk RBAC", "Middleware", "Nodemailer"]
+    },
+    {
+      title: "Languages & Frontend",
+      icon: "Code2",
+      skills: ["JavaScript (ES6+)", "Python", "React.js", "Tailwind CSS", "HTML5"]
     },
     {
       title: "Database & Cloud",
       icon: "Database",
-      skills: ["MongoDB", "Mongoose", "SQL", "Azure", "Cloudinary"]
+      skills: ["MongoDB", "MySQL", "Microsoft Azure", "Cloudinary", "Vercel"]
     },
     {
-      title: "AI & Tools",
+      title: "AI & DevOps Tools",
       icon: "Brain",
-      skills: ["Prompt Engineering", "GPT/Claude APIs", "Git/GitHub", "Postman", "VS Code"]
+      skills: ["Google Gemini 2.5 Flash", "Prompt Engineering", "Docker", "Git & GitHub", "Postman", "VS Code"]
     }
   ];
 
   const themeColors = {
-    bg: darkMode ? "linear-gradient(135deg, #020c18 0%, #041526 40%, #062035 70%, #031020 100%)" : "linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)",
-    textPrimary: darkMode ? "#e0f2fe" : "#0c4a6e",
-    textSecondary: darkMode ? "#93c5fd" : "#0369a1",
-    accent: darkMode ? "#7dd3fc" : "#0284c7",
-    accentHover: darkMode ? "#38bdf8" : "#0ea5e9",
-    navBg: darkMode ? "rgba(2, 12, 24, 0.6)" : "rgba(255, 255, 255, 0.6)",
-    cardBg: darkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.05)",
-    border: darkMode ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.1)",
+    bg: darkMode ? "#0b110e" : "#f4f3ee",
+    surface: darkMode ? "#131b17" : "#ffffff",
+    surfaceSubtle: darkMode ? "#19231e" : "#e8eae1",
+    textPrimary: darkMode ? "#f4f3ee" : "#0b110e",
+    textSecondary: darkMode ? "#a0aca4" : "#56645c",
+    textMuted: darkMode ? "#7f8c84" : "#56635b",
+    accent: darkMode ? "#c8f169" : "#1c3a2b",
+    accentHover: darkMode ? "#b5df56" : "#1f3d2e",
+    accentInverse: darkMode ? "#0f1e17" : "#f4f3ee",
+    lime: "#c8f169",
+    limeInk: "#0f1e17",
+    forest: "#1c3a2b",
+    forestHover: "#1f3d2e",
+    emerald: "#c8f169",
+    navBg: darkMode ? "rgba(11, 17, 14, 0.82)" : "rgba(244, 243, 238, 0.85)",
+    cardBg: darkMode ? "#131b17" : "#ffffff",
+    border: darkMode ? "#24312a" : "#dde0d5",
+    borderStrong: darkMode ? "#33453b" : "#c5cabd",
   };
 
   return (
     <Routes>
       <Route path="/" element={
-        <PortfolioHome 
+        <PortfolioHome
           darkMode={darkMode}
           toggleDarkMode={toggleDarkMode}
           themeColors={themeColors}
@@ -186,7 +193,18 @@ export default function App() {
           projects={projects}
         />
       } />
-      <Route path="/admin" element={<ProjectAdmin darkMode={darkMode} themeColors={themeColors} glassCard={glassCard} />} />
+      <Route
+        path="/admin"
+        element={
+          <ProjectAdmin
+            darkMode={darkMode}
+            themeColors={themeColors}
+            glassCard={glassCard}
+            projects={projects}
+            setProjects={setProjects}
+          />
+        }
+      />
     </Routes>
   );
 }

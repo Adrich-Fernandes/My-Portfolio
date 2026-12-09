@@ -1,67 +1,223 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-export default function ProjectsSection({ darkMode, themeColors, glassCard, fadeInUp, staggerContainer, projects }) {
+export default function ProjectsSection({
+  darkMode,
+  themeColors,
+  fadeInUp,
+  staggerContainer,
+  projects,
+}) {
   return (
-    <motion.div
+    <section
       id="projects"
-      initial="initial"
-      whileInView="animate"
-      viewport={{ once: true, margin: "-100px" }}
-      variants={staggerContainer}
-      className="relative z-10 min-h-screen px-4 sm:px-6 md:px-16 py-20 md:py-24"
+      className="py-20 sm:py-28 border-t"
+      style={{ borderColor: themeColors.border }}
     >
-      <motion.div variants={fadeInUp} className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl font-extrabold shimmer-text">Projects</h2>
-        <div className="section-divider mt-4" />
-      </motion.div>
-
-      <motion.div variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-        {projects.map((project, i) => (
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <motion.div
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={staggerContainer}
+        >
+          {/* Section Header */}
           <motion.div
-            key={i}
             variants={fadeInUp}
-            whileHover={{ y: -10 }}
-            className={`${glassCard} overflow-hidden flex flex-col group rounded-2xl`}
-            style={{ transition: "box-shadow 0.4s ease", isolation: "isolate" }}
-
-            onMouseEnter={e => e.currentTarget.style.boxShadow = `0 20px 50px ${themeColors.accent}33`}
-            onMouseLeave={e => e.currentTarget.style.boxShadow = ""}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 pb-8 border-b"
+            style={{ borderColor: themeColors.border }}
           >
-            <div className="relative overflow-hidden aspect-video">
-              <img
-                src={project.img}
-                alt={project.title}
-                className="w-full h-full object-cover transition duration-700 group-hover:scale-110"
-                style={{ filter: darkMode ? "brightness(0.8) contrast(1.1)" : "none" }}
-              />
-              {/* Overlay shimmer on hover */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
-                <p className="text-blue-200 text-xl font-bold translate-y-4 group-hover:translate-y-0 transition-transform duration-500">{project.title}</p>
-              </div>
-              {/* Top shine sweep */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none" />
-            </div>
-
-            <div className="p-6 flex flex-col flex-grow">
-              <h3 className="text-xl font-bold mb-3" style={{ color: themeColors.accent }}>{project.title}</h3>
-              <p style={{ color: themeColors.textSecondary }} className="leading-relaxed mb-6 flex-grow">{project.desc}</p>
-              <motion.a
-                whileHover={{ scale: 1.05, boxShadow: `0 0 20px ${themeColors.accent}50` }}
-                whileTap={{ scale: 0.95 }}
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-fit px-5 py-2 rounded-xl text-sm font-semibold inline-flex items-center gap-2"
-                style={{ color: darkMode ? "#0c1a2e" : "#fff", background: `linear-gradient(135deg, ${themeColors.accentHover}, ${themeColors.accent})` }}
+            <div>
+              <span
+                className="font-mono-code text-xs uppercase tracking-widest block mb-3"
+                style={{ color: themeColors.textMuted }}
               >
-                GitHub <ExternalLink className="w-4 h-4" />
-              </motion.a>
+                02 / Selected Work
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+                Case studies &amp; shipped systems.
+              </h2>
             </div>
+            <p
+              className="text-sm sm:text-base max-w-md leading-relaxed"
+              style={{ color: themeColors.textSecondary }}
+            >
+              Production-oriented full-stack applications highlighting API architecture, role-based security, and Gemini AI workflows.
+            </p>
           </motion.div>
-        ))}
-      </motion.div>
-    </motion.div>
+
+          {/* 2-Column Translucent Glass Case Study Grid */}
+          <motion.div
+            variants={staggerContainer}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8"
+          >
+            {projects.map((project, i) => {
+              const indexLabel = String(i + 1).padStart(2, "0");
+              const stackList = Array.isArray(project.stack) ? project.stack : [];
+              const highlights = Array.isArray(project.highlights) ? project.highlights : [];
+
+              return (
+                <motion.article
+                  key={project._id || project.title || i}
+                  variants={fadeInUp}
+                  whileHover={{ y: -6 }}
+                  transition={{ type: "spring", stiffness: 240, damping: 22 }}
+                  className="rounded-[24px] border overflow-hidden flex flex-col group transition-colors duration-300"
+                  style={{
+                    backgroundColor: darkMode
+                      ? "rgba(19, 27, 23, 0.58)"
+                      : "rgba(255, 255, 255, 0.72)",
+                    backdropFilter: "blur(20px)",
+                    WebkitBackdropFilter: "blur(20px)",
+                    borderColor: darkMode
+                      ? "rgba(255, 255, 255, 0.09)"
+                      : "rgba(11, 17, 14, 0.08)",
+                  }}
+                >
+                  {/* Visual Preview */}
+                  <div
+                    className="relative aspect-[16/10] overflow-hidden border-b"
+                    style={{ borderColor: themeColors.border }}
+                  >
+                    <img
+                      src={project.img}
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      style={{
+                        filter: darkMode ? "brightness(0.82) contrast(1.05)" : "contrast(1.02)",
+                      }}
+                    />
+                    <div
+                      className="absolute inset-0 pointer-events-none"
+                      style={{
+                        background: darkMode
+                          ? "linear-gradient(to top, rgba(11,17,14,0.72) 0%, transparent 55%)"
+                          : "linear-gradient(to top, rgba(11,17,14,0.28) 0%, transparent 45%)",
+                      }}
+                    />
+                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                      <span
+                        className="font-mono-code text-xs px-3 py-1 rounded-full border"
+                        style={{
+                          backgroundColor: darkMode
+                            ? "rgba(11, 17, 14, 0.65)"
+                            : "rgba(255, 255, 255, 0.78)",
+                          backdropFilter: "blur(14px)",
+                          WebkitBackdropFilter: "blur(14px)",
+                          borderColor: themeColors.border,
+                          color: themeColors.textPrimary,
+                        }}
+                      >
+                        {indexLabel} — {project.category || "Full-Stack"}
+                      </span>
+                      {project.year && (
+                        <span
+                          className="font-mono-code text-xs px-3 py-1 rounded-full border"
+                          style={{
+                            backgroundColor: darkMode
+                              ? "rgba(11, 17, 14, 0.65)"
+                              : "rgba(255, 255, 255, 0.78)",
+                            backdropFilter: "blur(14px)",
+                            WebkitBackdropFilter: "blur(14px)",
+                            borderColor: themeColors.border,
+                            color: themeColors.textSecondary,
+                          }}
+                        >
+                          {project.year}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Card Body */}
+                  <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between">
+                    <div>
+                      <div className="flex items-start justify-between gap-4 mb-3">
+                        <h3 className="font-display text-2xl font-bold tracking-tight">
+                          {project.title}
+                        </h3>
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${project.title} repository`}
+                          className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-45"
+                          style={{
+                            backgroundColor: themeColors.lime,
+                            color: themeColors.limeInk,
+                          }}
+                        >
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      </div>
+
+                      <p
+                        className="text-sm sm:text-base leading-relaxed mb-5"
+                        style={{ color: themeColors.textSecondary }}
+                      >
+                        {project.desc}
+                      </p>
+
+                      {highlights.length > 0 && (
+                        <ul className="space-y-1.5 mb-6">
+                          {highlights.map((item, idx) => (
+                            <li
+                              key={idx}
+                              className="text-xs sm:text-sm flex items-start gap-2.5"
+                              style={{ color: themeColors.textSecondary }}
+                            >
+                              <span
+                                className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
+                                style={{ backgroundColor: themeColors.lime }}
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+
+                    {/* Tech Stack & Action */}
+                    <div
+                      className="pt-5 border-t flex flex-wrap items-center justify-between gap-3"
+                      style={{ borderColor: themeColors.border }}
+                    >
+                      <div className="flex flex-wrap gap-1.5">
+                        {stackList.map((tech) => (
+                          <span
+                            key={tech}
+                            className="font-mono-code text-[11px] px-2.5 py-1 rounded-full border"
+                            style={{
+                              borderColor: themeColors.border,
+                              backgroundColor: darkMode
+                                ? "rgba(255, 255, 255, 0.04)"
+                                : "rgba(11, 17, 14, 0.04)",
+                              color: themeColors.textSecondary,
+                            }}
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-medium inline-flex items-center gap-1 hover:underline"
+                        style={{ color: themeColors.textPrimary }}
+                      >
+                        View Repository <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
   );
 }

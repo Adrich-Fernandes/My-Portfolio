@@ -1,201 +1,308 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Send, Loader2, CheckCircle2, AlertCircle, Github, Linkedin, Instagram } from "lucide-react";
+import { Mail, MapPin, Phone, Send, Loader2, CheckCircle2, AlertCircle, ArrowUpRight } from "lucide-react";
+import { Github, Linkedin, Instagram } from "./SocialIcons";
 
 export default function ContactSection({
-  darkMode, themeColors, glassCard,
-  fadeInUp, fadeInLeft, fadeInRight, staggerContainer,
-  formData, handleChange, handleSubmit, status
+  darkMode,
+  themeColors,
+  fadeInUp,
+  fadeInLeft,
+  fadeInRight,
+  staggerContainer,
+  formData,
+  handleChange,
+  handleSubmit,
+  status,
 }) {
+  const glassStyle = {
+    backgroundColor: darkMode ? "rgba(19, 27, 23, 0.56)" : "rgba(255, 255, 255, 0.68)",
+    backdropFilter: "blur(20px)",
+    WebkitBackdropFilter: "blur(20px)",
+    borderColor: themeColors.border,
+  };
+  const contactDetails = [
+    {
+      icon: <Mail className="w-4 h-4" />,
+      label: "Email",
+      value: "adrichancyfernandes@gmail.com",
+      href: "mailto:adrichancyfernandes@gmail.com",
+    },
+    {
+      icon: <Phone className="w-4 h-4" />,
+      label: "Phone",
+      value: "+91 7899642377",
+      href: "tel:+917899642377",
+    },
+    {
+      icon: <MapPin className="w-4 h-4" />,
+      label: "Location",
+      value: "Kumta, Karnataka – 581343",
+      href: null,
+    },
+  ];
+
+  const socials = [
+    { href: "https://github.com/Adrich-Fernandes", label: "GitHub", icon: <Github className="w-4 h-4" /> },
+    { href: "https://www.linkedin.com/in/adrich-fernandes-b14b2034b/", label: "LinkedIn", icon: <Linkedin className="w-4 h-4" /> },
+    { href: "https://www.instagram.com/adrich__fernandes/?__pwa=1", label: "Instagram", icon: <Instagram className="w-4 h-4" /> },
+    { href: "mailto:adrichancyfernandes@gmail.com", label: "Email", icon: <Mail className="w-4 h-4" /> },
+  ];
+
   return (
-    <motion.div
+    <section
       id="contact"
-      initial="initial"
-      whileInView="animate"
-      viewport={{ once: true, margin: "-100px" }}
-      variants={staggerContainer}
-      className="relative z-10 w-full py-20 md:py-28 px-4 sm:px-6 md:px-16"
+      className="py-20 sm:py-28 border-t"
+      style={{ borderColor: themeColors.border }}
     >
-      {/* Heading */}
-      <motion.div variants={fadeInUp} className="text-center mb-16 space-y-3">
-        <h2 className="text-4xl md:text-5xl font-extrabold shimmer-text">Get In Touch</h2>
-        <p style={{ color: themeColors.textSecondary }} className="text-lg">
-          Have a project in mind or just want to chat? I'd love to hear from you
-        </p>
-        <div className="section-divider mt-4" />
-      </motion.div>
-
-      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-
-        {/* Left — info */}
-        <motion.div variants={fadeInLeft} className="space-y-8">
-          <div>
-            <h3 className="text-2xl font-bold mb-3" style={{ color: themeColors.textPrimary }}>Let's Connect</h3>
-            <p style={{ color: themeColors.textSecondary }} className="leading-relaxed">
-              I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-              Feel free to reach out through the form or contact details below.
-            </p>
-          </div>
-
-          {/* Contact info cards */}
-          {[
-            { icon: <Mail className="w-5 h-5" />, label: "Email", value: "adrichancyfernandes@gmail.com" },
-            { icon: <MapPin className="w-5 h-5" />, label: "Location", value: "kumta, Karnataka" },
-          ].map((item, i) => (
-            <motion.div
-              key={i}
-              whileHover={{ x: 6, boxShadow: `0 0 20px ${themeColors.accent}25` }}
-              className="flex items-center gap-5 p-4 rounded-2xl"
-              style={{
-                background: themeColors.cardBg,
-                border: `1px solid ${themeColors.accent}25`,
-                transition: "all 0.3s ease"
-              }}
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <motion.div
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={staggerContainer}
+        >
+          {/* Section Header */}
+          <motion.div
+            variants={fadeInUp}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 pb-8 border-b"
+            style={{ borderColor: themeColors.border }}
+          >
+            <div>
+              <span
+                className="font-mono-code text-xs uppercase tracking-widest block mb-3"
+                style={{ color: themeColors.textMuted }}
+              >
+                05 / Contact
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+                Let’s build something reliable.
+              </h2>
+            </div>
+            <p
+              className="text-sm sm:text-base max-w-md leading-relaxed"
+              style={{ color: themeColors.textSecondary }}
             >
-              <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
-                style={{ background: `${themeColors.accent}1a`, color: themeColors.accent }}>
-                {item.icon}
-              </div>
-              <div>
-                <p className="text-xs font-semibold mb-0.5" style={{ color: themeColors.textSecondary }}>{item.label}</p>
-                <p className="font-medium text-sm sm:text-base break-all sm:break-normal" style={{ color: themeColors.textPrimary }}>{item.value}</p>
+              Open to backend engineering roles, full-stack collaborations, and AI-integrated product builds.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left — Direct Channels */}
+            <motion.div variants={fadeInLeft} className="lg:col-span-5 space-y-4">
+              {contactDetails.map((item) => {
+                const content = (
+                  <div
+                    className="flex items-center justify-between p-4 rounded-2xl border transition-colors duration-200"
+                    style={glassStyle}
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div
+                        className="w-10 h-10 rounded-xl border flex items-center justify-center flex-shrink-0"
+                        style={{
+                          borderColor: themeColors.border,
+                          backgroundColor: themeColors.surfaceSubtle,
+                          color: themeColors.textPrimary,
+                        }}
+                      >
+                        {item.icon}
+                      </div>
+                      <div className="min-w-0">
+                        <p
+                          className="font-mono-code text-[11px] uppercase tracking-wider"
+                          style={{ color: themeColors.textMuted }}
+                        >
+                          {item.label}
+                        </p>
+                        <p className="text-sm font-medium truncate">
+                          {item.value}
+                        </p>
+                      </div>
+                    </div>
+                    {item.href && (
+                      <ArrowUpRight
+                        className="w-4 h-4 flex-shrink-0 ml-2"
+                        style={{ color: themeColors.textMuted }}
+                      />
+                    )}
+                  </div>
+                );
+
+                return item.href ? (
+                  <a key={item.label} href={item.href} className="block hover:opacity-90 transition-opacity">
+                    {content}
+                  </a>
+                ) : (
+                  <div key={item.label}>{content}</div>
+                );
+              })}
+
+              {/* Social Links */}
+              <div className="pt-4">
+                <p
+                  className="font-mono-code text-[11px] uppercase tracking-wider mb-3"
+                  style={{ color: themeColors.textMuted }}
+                >
+                  Connect Online
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  {socials.map((s) => (
+                    <motion.a
+                      key={s.label}
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.96 }}
+                      href={s.href}
+                      target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 rounded-full border text-xs font-medium inline-flex items-center gap-2 transition-colors duration-200"
+                      style={{
+                        borderColor: themeColors.border,
+                        backgroundColor: themeColors.surface,
+                        color: themeColors.textPrimary,
+                      }}
+                    >
+                      {s.icon}
+                      <span>{s.label}</span>
+                    </motion.a>
+                  ))}
+                </div>
               </div>
             </motion.div>
-          ))}
 
-          {/* Social links */}
-          <div className="flex gap-4">
-            {[
-              { href: "https://www.instagram.com/adrich__fernandes/?__pwa=1", icon: <Instagram className="w-5 h-5" /> },
-              { href: "https://github.com/Adrich-Fernandes", icon: <Github className="w-5 h-5" /> },
-              { href: "https://www.linkedin.com/in/adrich-fernandes-b14b2034b/", icon: <Linkedin className="w-5 h-5" /> },
-              { href: "mailto:adrichancyfernandes@gmail.com", icon: <Mail className="w-5 h-5" /> },
-            ].map((s, i) => (
-              <motion.a
-                key={i}
-                whileHover={{ scale: 1.15, rotate: 8, boxShadow: `0 0 20px ${themeColors.accent}60` }}
-                whileTap={{ scale: 0.9 }}
-                href={s.href}
-                target={s.href.startsWith("mailto:") ? undefined : "_blank"}
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full flex items-center justify-center"
-                style={{ background: themeColors.cardBg, border: `1px solid ${themeColors.accent}40`, color: themeColors.accent }}
+            {/* Right — Contact Form */}
+            <motion.form
+              variants={fadeInRight}
+              onSubmit={handleSubmit}
+              className="lg:col-span-7 space-y-5 p-6 sm:p-8 rounded-[24px] border"
+              style={glassStyle}
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label
+                    className="block font-mono-code text-xs uppercase tracking-wider mb-2"
+                    style={{ color: themeColors.textSecondary }}
+                  >
+                    Name
+                  </label>
+                  <input
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Your name"
+                    required
+                    className="w-full px-4 py-3 rounded-xl text-sm outline-none border transition-colors duration-200"
+                    style={{
+                      backgroundColor: themeColors.surfaceSubtle,
+                      borderColor: themeColors.border,
+                      color: themeColors.textPrimary,
+                    }}
+                    onFocus={(e) => (e.target.style.borderColor = themeColors.borderStrong)}
+                    onBlur={(e) => (e.target.style.borderColor = themeColors.border)}
+                  />
+                </div>
+
+                <div>
+                  <label
+                    className="block font-mono-code text-xs uppercase tracking-wider mb-2"
+                    style={{ color: themeColors.textSecondary }}
+                  >
+                    Email
+                  </label>
+                  <input
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    required
+                    className="w-full px-4 py-3 rounded-xl text-sm outline-none border transition-colors duration-200"
+                    style={{
+                      backgroundColor: themeColors.surfaceSubtle,
+                      borderColor: themeColors.border,
+                      color: themeColors.textPrimary,
+                    }}
+                    onFocus={(e) => (e.target.style.borderColor = themeColors.borderStrong)}
+                    onBlur={(e) => (e.target.style.borderColor = themeColors.border)}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  className="block font-mono-code text-xs uppercase tracking-wider mb-2"
+                  style={{ color: themeColors.textSecondary }}
+                >
+                  Message
+                </label>
+                <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Tell me about the role, project, or collaboration..."
+                  rows={5}
+                  required
+                  className="w-full px-4 py-3 rounded-xl text-sm outline-none border transition-colors duration-200 resize-none"
+                  style={{
+                    backgroundColor: themeColors.surfaceSubtle,
+                    borderColor: themeColors.border,
+                    color: themeColors.textPrimary,
+                  }}
+                  onFocus={(e) => (e.target.style.borderColor = themeColors.borderStrong)}
+                  onBlur={(e) => (e.target.style.borderColor = themeColors.border)}
+                />
+              </div>
+
+              <motion.button
+                type="submit"
+                disabled={status === "submitting"}
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.99 }}
+                className="group w-full py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2.5 transition-opacity hover:opacity-95"
+                style={{
+                  backgroundColor: themeColors.forestHover,
+                  color: "#f4f3ee",
+                  opacity: status === "submitting" ? 0.7 : 1,
+                }}
               >
-                {s.icon}
-              </motion.a>
-            ))}
+                {status === "submitting" ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" /> Sending...
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <span
+                      className="w-6 h-6 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5"
+                      style={{ backgroundColor: themeColors.lime, color: themeColors.limeInk }}
+                    >
+                      <Send className="w-3 h-3" />
+                    </span>
+                  </>
+                )}
+              </motion.button>
+
+              {status === "success" && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center gap-2 text-emerald-500 text-sm"
+                >
+                  <CheckCircle2 className="w-4 h-4" /> Message sent successfully.
+                </motion.div>
+              )}
+              {status === "error" && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center gap-2 text-red-500 text-sm"
+                >
+                  <AlertCircle className="w-4 h-4" /> Something went wrong. Please try again.
+                </motion.div>
+              )}
+            </motion.form>
           </div>
         </motion.div>
-
-        {/* Right — form */}
-        <motion.form
-          variants={fadeInRight}
-          onSubmit={handleSubmit}
-          className="space-y-5 p-5 sm:p-8 rounded-2xl"
-          style={{
-            background: darkMode ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.03)",
-            border: `1px solid ${themeColors.accent}25`,
-            backdropFilter: "blur(16px)"
-          }}
-        >
-          {/* Name */}
-          <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: themeColors.textSecondary }}>Name</label>
-            <input
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="John Doe"
-              required
-              className="w-full px-4 py-3 rounded-xl outline-none transition-all duration-300"
-              style={{
-                background: darkMode ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)",
-                border: `1px solid ${themeColors.accent}30`,
-                color: themeColors.textPrimary,
-              }}
-              onFocus={e => e.target.style.borderColor = themeColors.accent}
-              onBlur={e => e.target.style.borderColor = `${themeColors.accent}30`}
-            />
-          </div>
-
-          {/* Email */}
-          <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: themeColors.textSecondary }}>Email</label>
-            <input
-              name="email"
-              type="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="john@example.com"
-              required
-              className="w-full px-4 py-3 rounded-xl outline-none transition-all duration-300"
-              style={{
-                background: darkMode ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)",
-                border: `1px solid ${themeColors.accent}30`,
-                color: themeColors.textPrimary,
-              }}
-              onFocus={e => e.target.style.borderColor = themeColors.accent}
-              onBlur={e => e.target.style.borderColor = `${themeColors.accent}30`}
-            />
-          </div>
-
-          {/* Message */}
-          <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: themeColors.textSecondary }}>Message</label>
-            <textarea
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              placeholder="Tell me about your project..."
-              rows={5}
-              required
-              className="w-full px-4 py-3 rounded-xl outline-none transition-all duration-300 resize-none"
-              style={{
-                background: darkMode ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)",
-                border: `1px solid ${themeColors.accent}30`,
-                color: themeColors.textPrimary,
-              }}
-              onFocus={e => e.target.style.borderColor = themeColors.accent}
-              onBlur={e => e.target.style.borderColor = `${themeColors.accent}30`}
-            />
-          </div>
-
-          {/* Submit */}
-          <motion.button
-            type="submit"
-            disabled={status === "submitting"}
-            whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(56,189,248,0.5)" }}
-            whileTap={{ scale: 0.97 }}
-            className="w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all duration-300"
-            style={{
-              background: `linear-gradient(135deg, ${themeColors.accentHover}, ${themeColors.accent})`,
-              color: darkMode ? "#0c1a2e" : "#fff",
-              boxShadow: "0 0 20px rgba(56,189,248,0.3)",
-              opacity: status === "submitting" ? 0.7 : 1,
-            }}
-          >
-            {status === "submitting" ? (
-              <><Loader2 className="w-5 h-5 animate-spin" /> Sending...</>
-            ) : (
-              <><Send className="w-5 h-5" /> Send Message</>
-            )}
-          </motion.button>
-
-          {/* Status messages */}
-          {status === "success" && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-              className="flex items-center gap-2 text-green-400 text-sm">
-              <CheckCircle2 className="w-4 h-4" /> Message sent successfully!
-            </motion.div>
-          )}
-          {status === "error" && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-              className="flex items-center gap-2 text-red-400 text-sm">
-              <AlertCircle className="w-4 h-4" /> Something went wrong. Please try again.
-            </motion.div>
-          )}
-        </motion.form>
       </div>
-    </motion.div>
+    </section>
   );
 }
